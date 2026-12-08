@@ -22,7 +22,9 @@ emil-design-eng	emilkowalski/skills
 explain-interface	jakubkrehel/skills
 file-pr	t3dotgg/tstack
 find-animation-opportunities	emilkowalski/skills
+fix-layout-shift	emilkowalski/skills
 frontend-design	anthropics/skills
+gestures	emilkowalski/skills
 good-css	vojtaholik/good-css
 grill-with-docs	mattpocock/skills
 grilling	mattpocock/skills
@@ -30,6 +32,7 @@ improve	shadcn/improve
 improve-animations	emilkowalski/skills
 improve-codebase-architecture	mattpocock/skills
 interface-review	jakubkrehel/skills
+learn-taste	emilkowalski/skills
 leaving-pr-comments	t3dotgg/tstack
 mobile-native	emilkowalski/skills
 modern-web-guidance	GoogleChrome/modern-web-guidance

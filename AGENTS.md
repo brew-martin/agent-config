@@ -16,6 +16,7 @@ on; the user decides whether to run it.
 | Animation or motion code is written or up for review | `review-animations` |
 | A change that alters UI is finished or up for review | `interface-review` |
 | The user shares a URL or screenshot and asks how it was built | `explain-interface` |
+| Design corrections came up in a session: turn them into rules, with their why, in DESIGN.md, a project skill, or a lint check | `learn-taste` |
 
 ## Council members
 
