@@ -2,6 +2,20 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-08 - GPT Sol leaves the council, Gemini Neon takes its seat
+
+The council in `AGENTS.md` is now Claude Opus 5.5, Gemini Neon (through Copilot, else
+Cursor) and Muse Wonder. GPT Sol is out. Neon moves from red team to full member: it
+reviews and scores like the others, and the council waits for it. The red team seat, its
+break-the-change brief and the reproduce-before-fix rule are gone with that move.
+
+An audit of every GPT-6.2 Sol code-review finding (PM Bible PRs #124, #130, #134 and
+#144, and Tact's four code rounds) checked each against the code before its fix: of 83,
+6 were needed, 36 were small but fine, and 41 weren't needed. None was wrong on the
+facts, but its blockers were mostly cases nobody could trigger, and from round 2 on it
+mostly reviewed the fixes made for its own earlier findings. One such chain ended in the
+rewrite that broke PM Bible's AI connector on its first live connection.
+
 ## 2026-11-23 - the shared agent Chrome runs headless
 
 The shared Chrome had a window, and on macOS Chrome comes to the front every time a page
