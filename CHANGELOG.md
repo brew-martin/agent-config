@@ -2,6 +2,14 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-08 - Copilot reads the global AGENTS.md
+
+`bootstrap.sh` now links `~/.copilot/copilot-instructions.md` to `AGENTS.md`, the file
+Copilot CLI reads for personal instructions. Before this, Copilot sessions (including T3
+threads on Copilot) got the pool's skills but none of its instructions. A council run on
+Gemini Neon through Copilot never saw the member list, fell back to the council skill's
+example, and seated GPT Sol.
+
 ## 2026-12-08 - GPT Sol leaves the council, Gemini Neon takes its seat
 
 The council in `AGENTS.md` is now Claude Opus 5.5, Gemini Neon (through Copilot, else

@@ -4,7 +4,7 @@ Skills, commands, sub-agents and global instructions live here **once** and are 
 into every tool. Edit here; every tool sees it immediately. No copying, no sync step.
 
     ~/.agents/
-      AGENTS.md        global instructions  -> Claude Code, Codex
+      AGENTS.md        global instructions  -> Claude Code, Codex, Copilot
       skills/          44 skill dirs        -> Claude Code, Cursor, Codex
       commands/         2 command files     -> Claude Code, Cursor (symlink), Codex (copy)
       agents/           2 sub-agents        -> Claude Code, Cursor
@@ -108,6 +108,7 @@ Global:
     ~/.agents/AGENTS.md                          <- the real file, edit this
     ~/.claude/CLAUDE.md    stub: @~/.agents/AGENTS.md
     ~/.codex/AGENTS.md     symlink -> ~/.agents/AGENTS.md
+    ~/.copilot/copilot-instructions.md   symlink -> ~/.agents/AGENTS.md
 
 Per repo:
 

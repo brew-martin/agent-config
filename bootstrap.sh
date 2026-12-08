@@ -84,11 +84,13 @@ else
 fi
 
 say "3. Global instructions"
-mkdir -p "$HOME/.claude" "$HOME/.codex"
+mkdir -p "$HOME/.claude" "$HOME/.codex" "$HOME/.copilot"
 printf '<!-- Canonical instructions live in ~/.agents/AGENTS.md. Edit that file, not this one. -->\n\n@~/.agents/AGENTS.md\n' > "$HOME/.claude/CLAUDE.md"
 ok "~/.claude/CLAUDE.md (import stub - Claude Code does not read AGENTS.md natively)"
 ln -sfn "$POOL/AGENTS.md" "$HOME/.codex/AGENTS.md"
 ok "~/.codex/AGENTS.md -> pool"
+ln -sfn "$POOL/AGENTS.md" "$HOME/.copilot/copilot-instructions.md"
+ok "~/.copilot/copilot-instructions.md -> pool (Copilot CLI personal instructions)"
 
 say "4. Link everything into the tools"
 "$POOL/sync.sh" || fail=1
