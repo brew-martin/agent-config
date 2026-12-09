@@ -6,12 +6,18 @@
 # It runs headless: a windowed Chrome on macOS comes to the front whenever an agent opens a
 # page, so every script run popped a window over whatever you were doing.
 #
+# It is Chrome for Testing, not /Applications/Google Chrome.app. Sharing that app's bundle ID
+# meant macOS treated this headless instance as "Google Chrome": after a restart, when it
+# launched first, clicking Chrome in the Dock activated it and no window ever opened.
+# Chrome for Testing does not update itself, so run `agent-chrome update` now and then.
+#
 #   agent-chrome run          start Chrome in the foreground (what launchd runs)
 #   agent-chrome ensure       start it if it is not answering, and wait until it is
 #   agent-chrome mcp ...      ensure, then run chrome-devtools-mcp attached to it (MCP command)
 #   agent-chrome login [url]  restart it with a window, open url, so you can sign in
 #   agent-chrome headless     restart it headless again once you have signed in
 #   agent-chrome status       print the browser version and mode, or fail
+#   agent-chrome update       install the latest stable Chrome for Testing and restart onto it
 #
 # Scripts attach with Playwright's chromium.connectOverCDP('http://127.0.0.1:9222').
 set -euo pipefail
@@ -20,7 +26,10 @@ SELF="$0"
 PORT=9222
 URL="http://127.0.0.1:$PORT"
 PROFILE="$HOME/.cache/agent-chrome/profile"
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+BROWSERS="$HOME/.cache/agent-chrome/browsers"
+# Symlink to the installed version's app; `update` repoints it.
+APP="$HOME/.cache/agent-chrome/Chrome.app"
+CHROME="$APP/Contents/MacOS/Google Chrome for Testing"
 LABEL="com.martinsherwood.agent-chrome"
 DEVTOOLS_MCP="chrome-devtools-mcp@1.13.0"
 # Present while signing in: `run` starts Chrome with a window instead of headless.
@@ -114,8 +123,31 @@ case "${1:-}" in
     [[ -n $version ]] || exit 1
     if [[ -e $WINDOWED ]]; then echo "$version (windowed)"; else echo "$version (headless)"; fi
     ;;
+  update)
+    platform=mac-x64; [[ $(uname -m) == arm64 ]] && platform=mac-arm64
+    read -r version zip < <(curl -sf https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json \
+      | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const c=JSON.parse(s).channels.Stable;
+          console.log(c.version, c.downloads.chrome.find(d=>d.platform===process.argv[1]).url)})' "$platform")
+    if [[ $(readlink "$APP" || true) == */$version/* ]]; then echo "agent-chrome: already on $version"; exit 0; fi
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    curl -sfL -o "$tmp/chrome.zip" "$zip"
+    # ditto, not unzip: the app bundle's symlinks and code signature must survive extraction.
+    ditto -x -k "$tmp/chrome.zip" "$tmp"
+    rm -rf "$BROWSERS/$version"
+    mkdir -p "$BROWSERS"
+    mv "$tmp/chrome-$platform" "$BROWSERS/$version"
+    previous=$(readlink "$APP" || true)
+    ln -sfn "$BROWSERS/$version/Google Chrome for Testing.app" "$APP"
+    # Keep the version just replaced, in case the new one misbehaves.
+    for dir in "$BROWSERS"/*(N/); do
+      [[ $dir == "$BROWSERS/$version" || $previous == "$dir"/* ]] || rm -rf -- "$dir"
+    done
+    echo "agent-chrome: installed $version"
+    if up; then restart; fi
+    ;;
   *)
-    echo "usage: agent-chrome run|ensure|mcp|login [url]|headless|status" >&2
+    echo "usage: agent-chrome run|ensure|mcp|login [url]|headless|status|update" >&2
     exit 2
     ;;
 esac

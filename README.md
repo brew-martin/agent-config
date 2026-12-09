@@ -248,6 +248,13 @@ process can drive it, so sign it in only to sites agents need.
   `agent-chrome headless`. Each restart closes the pages agents have open, and first
   copies the profile's cookies and saved logins to `~/.cache/agent-chrome/backups` (the
   last five are kept).
+- It is Chrome for Testing, installed in `~/.cache/agent-chrome/browsers`, not your Google
+  Chrome app. Sharing that app made macOS treat the headless instance as "Google Chrome":
+  when it started first at login, clicking Chrome in the Dock opened no window. Chrome for
+  Testing does not update itself; `agent-chrome update` installs the latest stable and
+  restarts onto it. It keeps its cookie key in a different Keychain item, so a profile
+  moved over from Google Chrome loses its sign-ins unless the cookies are copied across
+  over CDP (`Storage.getCookies`, then `Storage.setCookies`).
 - `launchd/com.martinsherwood.agent-chrome.plist` starts it at login and restarts it if it
   crashes. Quitting it is fine; the next agent session starts it again.
 - Scripts attach with Playwright's `chromium.connectOverCDP('http://127.0.0.1:9222')`.
@@ -256,6 +263,7 @@ process can drive it, so sign it in only to sites agents need.
 Install on a new machine:
 
     ln -s ~/.agents/bin/agent-chrome ~/.local/bin/agent-chrome
+    agent-chrome update
     cp ~/.agents/launchd/com.martinsherwood.agent-chrome.plist ~/Library/LaunchAgents/
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.martinsherwood.agent-chrome.plist
 
