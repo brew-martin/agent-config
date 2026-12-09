@@ -269,6 +269,11 @@ Install on a new machine:
 
 The plist is copied, not linked, because launchd can skip linked plists at login.
 
+Then turn off Google Chrome for Testing under System Settings → Menu Bar → Allow in the
+Menu Bar. Even headless, it puts a "Search with Chromium" icon in the menu bar, and no
+Chrome setting, policy or feature flag removes it: `glic.launcher_enabled`, a user-level
+`SearchFromDesktopEnabled` and `--disable-features=Glic` all leave it there.
+
 ## New machine
 
 This directory is a git repo. Skills are NOT committed - they are vendored from upstream
