@@ -26,7 +26,6 @@ ALLOW = {
 # Skills installed by another tool's own CLI rather than `npx skills`: no lockfile
 # entry and not committed. update.sh and bootstrap.sh keep them current.
 CLI_MANAGED = {
-    "stitch": "stitch agent-skills add --user (@google/stitch)",
     "use-railway": "railway skills install / railway setup agent (Railway CLI, self-updating; tracked in ~/.railway/skills.json)",
 }
 

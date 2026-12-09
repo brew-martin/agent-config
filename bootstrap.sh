@@ -22,8 +22,8 @@ done
 
 # Optional, but skills here depend on them.
 command -v gh   >/dev/null && ok "gh" || echo "  ! gh missing - GitHub-based workflows will not run"
-command -v cursor-agent >/dev/null && ok "cursor-agent (needed by /second-opinion)" \
-  || echo "  ! cursor-agent missing - /second-opinion will not run"
+command -v cursor-agent >/dev/null && ok "cursor-agent (needed for Cursor sessions in T3 Code)" \
+  || echo "  ! cursor-agent missing - T3 Code cannot run Cursor sessions, such as council's Cursor member"
 
 say "2. Skills"
 # Installed through the CLI, one --skill per run: comma lists are silently ignored.
@@ -74,13 +74,6 @@ PYEOF
       no "$name could not be removed (dropped from the manifest)"
     fi
   done
-fi
-# Skills installed by their own CLI (see CLI_MANAGED in check.sh).
-if command -v stitch >/dev/null; then
-  stitch agent-skills add --user </dev/null >/dev/null 2>&1 && ok "stitch  <- stitch agent-skills add --user" \
-    || no "stitch  <- stitch agent-skills add --user"
-else
-  echo "  ! stitch CLI missing (npm i -g @google/stitch) - /stitch skill not installed"
 fi
 
 say "3. Global instructions"

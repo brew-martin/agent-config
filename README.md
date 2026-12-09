@@ -5,9 +5,9 @@ into every tool. Edit here; every tool sees it immediately. No copying, no sync 
 
     ~/.agents/
       AGENTS.md        global instructions  -> Claude Code, Codex, Copilot
-      skills/          44 skill dirs        -> Claude Code, Cursor, Codex
-      commands/         2 command files     -> Claude Code, Cursor (symlink), Codex (copy)
-      agents/           2 sub-agents        -> Claude Code, Cursor
+      skills/          48 skill dirs        -> Claude Code, Cursor, Codex
+      commands/         none at present     -> Claude Code, Cursor (symlink), Codex (copy)
+      agents/           1 sub-agent         -> Claude Code, Cursor
       sync.sh          idempotent linker; also regenerates the manifest
       check.sh         drift checks, run at the end of every sync.sh
       update.sh        update vendored skills and report what changed
@@ -138,8 +138,8 @@ Prints the skill's SKILL.md wrapped in instructions, ready to paste. Nothing is 
 or linked. Better than installing and hoping - try it, and only add it to the pool if you
 reach for it twice.
 
-Note it does NOT bring any sub-agent the skill spawns. `comment-sweep`, for example, needs
-the `Comment Sicko` agent, which is kept in `agents/` for that reason.
+Note it does NOT bring any sub-agent the skill spawns. A skill that needs its own agent
+needs that agent kept in `agents/` too.
 
 ## Locally authored skills
 
@@ -149,7 +149,7 @@ cannot re-include a path whose parent directory is excluded, so `skills/` alone 
 work. They do not appear in `.skill-lock.json` or `skills.manifest`; they arrive with the
 clone instead, and `npx skills update` leaves them alone.
 
-Current: `blast-radius`, `comment-sweep`.
+Current: `blast-radius`.
 
 `blast-radius` is not linked into Cursor. The pstack plugin ships its own `blast-radius`
 there, which ours was adapted from, and two skills with one name is ambiguous. `EXCLUDE`

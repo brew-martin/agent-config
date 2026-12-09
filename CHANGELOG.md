@@ -2,6 +2,30 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-09 - removed unused commands, comment-sweep, Comment Sicko and stitch
+
+A usage scan of Claude Code, Copilot, Codex and Cursor transcripts found these barely or
+never used, so they are gone:
+
+- `/second-opinion` (last used about 2026-10-05) and `/clearer` (no use found). T3 Code's
+  orchestration now covers asking another model for a review. The commands layer stays,
+  empty, with a `.gitkeep`: `check.sh` lists `commands/` and fails without it, and
+  `sync.sh` only clears stale command links while the folder exists.
+- `comment-sweep` and its `Comment Sicko` agent (used once, 2026-08-27). Its row in the
+  `AGENTS.md` table and its `.gitignore` exception went with it. A plain prompt now does
+  the job when needed.
+- `stitch` (no use found since it was added on 2026-11-20). It was installed by the stitch
+  CLI, so its special cases in `bootstrap.sh`, `update.sh` and `check.sh`'s
+  `CLI_MANAGED` are gone too. The stitch CLI has no remove command;
+  `~/.stitch/skills.json` may still list the install, and running
+  `stitch agent-skills add` would bring it back.
+
+`bootstrap.sh` still checks for `cursor-agent`, since T3 Code needs it for Cursor
+sessions. The pool is now 48 skills, no commands and one agent (Karen).
+
+Backups: `~/ai-config-backups/remove-second-opinion-20261209-125117` (both commands) and
+`~/ai-config-backups/remove-comment-sweep-stitch-20261209-135649`.
+
 ## 2026-12-08 - Copilot reads the global AGENTS.md
 
 `bootstrap.sh` now links `~/.copilot/copilot-instructions.md` to `AGENTS.md`, the file
