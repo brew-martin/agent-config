@@ -28,6 +28,18 @@ When `council` runs, seat three members: Claude Opus 5.5, Gemini Neon through Co
 Write file links as full paths from the workspace root (`src/features/auth/LoginForm.tsx:42`)
 or as absolute paths, because viewers resolve links from there.
 
+Text the user will paste elsewhere, such as a ticket, PR description or message to a
+colleague, links each file on the repo's web host instead, because its readers don't have
+this machine. Build the URL from `git remote get-url origin` and the SHA of a pushed
+commit that contains the file (`git rev-parse origin/main`, or the pushed branch for a
+file not yet merged), so the link opens and its line numbers hold:
+
+- GitHub: `https://github.com/<owner>/<repo>/blob/<sha>/<path>#L42`
+- Bitbucket: `https://bitbucket.org/<workspace>/<repo>/src/<sha>/<path>#lines-42`
+
+Use the repo-relative path as the link text. With no remote, or in a commit message,
+write the repo-relative path as plain code.
+
 ## GitHub comments
 
 Load `leaving-pr-comments` before posting any comment, review or reply to GitHub,
