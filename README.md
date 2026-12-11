@@ -4,10 +4,10 @@ Skills, commands, sub-agents and global instructions live here **once** and are 
 into every tool. Edit here; every tool sees it immediately. No copying, no sync step.
 
     ~/.agents/
-      AGENTS.md        global instructions  -> Claude Code, Codex, Copilot
-      skills/          48 skill dirs        -> Claude Code, Cursor, Codex
+      AGENTS.md        global instructions  -> Claude Code, Codex, Copilot, Antigravity
+      skills/          48 skill dirs        -> Claude Code, Cursor, Codex, Copilot, Antigravity
       commands/         none at present     -> Claude Code, Cursor (symlink), Codex (copy)
-      agents/           1 sub-agent         -> Claude Code, Cursor
+      agents/           1 sub-agent         -> Claude Code, Cursor, Antigravity
       sync.sh          idempotent linker; also regenerates the manifest
       check.sh         drift checks, run at the end of every sync.sh
       update.sh        update vendored skills and report what changed
@@ -74,17 +74,24 @@ under a different name.
 
 ## Which tool reads what
 
-| Layer     | Claude Code | Cursor | Codex |
-|-----------|-------------|--------|-------|
-| skills    | yes         | yes    | yes   |
-| commands  | yes         | yes    | yes (copy) |
-| agents    | yes         | yes    | no    |
-| AGENTS.md | via import  | native | native|
+| Layer     | Claude Code | Cursor | Codex | Antigravity |
+|-----------|-------------|--------|-------|-------------|
+| skills    | yes         | yes    | yes   | yes         |
+| commands  | yes         | yes    | yes (copy) | no     |
+| agents    | yes         | yes    | no    | yes         |
+| AGENTS.md | via import  | native | native| native      |
 
 Codex reads skills as symlinks, but does **not** load symlinked prompts
 (openai/codex#3637), so `sync.sh` copies commands into `~/.codex/prompts/` instead and
 refreshes them on every run. A `.pool-managed` manifest there records what the pool owns,
 so stale files are removed while anything you added by hand is left alone.
+
+Antigravity (App, CLI and IDE, all Gemini models) reads global customizations from
+`~/.gemini/config/`: skills from `skills/` and sub-agents from `agents/`, both linked by
+`sync.sh`. It has no commands layer, since every skill is already a `/<name>` slash command
+there. It honours `disable-model-invocation`, so manual-only skills stay out of the model's
+list just as in Claude Code. `use-railway` is a real directory there, put in by the Railway
+CLI, so `sync.sh` leaves it alone.
 
 Codex has no agents directory. mattpocock skills ship their own `agents/openai.yaml`
 for Codex instead.
@@ -109,6 +116,12 @@ Global:
     ~/.claude/CLAUDE.md    stub: @~/.agents/AGENTS.md
     ~/.codex/AGENTS.md     symlink -> ~/.agents/AGENTS.md
     ~/.copilot/copilot-instructions.md   symlink -> ~/.agents/AGENTS.md
+    ~/.gemini/AGENTS.md    symlink -> ~/.agents/AGENTS.md   (Antigravity)
+
+Antigravity also reads `~/.gemini/GEMINI.md`, but that file is written to: Gemini CLI's
+`/memory add` and Antigravity's "+ Global" button both append to it. Through a symlink they
+would edit the pool, so the link is `AGENTS.md`, which nothing writes. Antigravity caps a
+rule file at 24,000 bytes and all global rules at 20,000 tokens together.
 
 Per repo:
 

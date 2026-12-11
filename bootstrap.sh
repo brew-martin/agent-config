@@ -77,13 +77,17 @@ PYEOF
 fi
 
 say "3. Global instructions"
-mkdir -p "$HOME/.claude" "$HOME/.codex" "$HOME/.copilot"
+mkdir -p "$HOME/.claude" "$HOME/.codex" "$HOME/.copilot" "$HOME/.gemini"
 printf '<!-- Canonical instructions live in ~/.agents/AGENTS.md. Edit that file, not this one. -->\n\n@~/.agents/AGENTS.md\n' > "$HOME/.claude/CLAUDE.md"
 ok "~/.claude/CLAUDE.md (import stub - Claude Code does not read AGENTS.md natively)"
 ln -sfn "$POOL/AGENTS.md" "$HOME/.codex/AGENTS.md"
 ok "~/.codex/AGENTS.md -> pool"
 ln -sfn "$POOL/AGENTS.md" "$HOME/.copilot/copilot-instructions.md"
 ok "~/.copilot/copilot-instructions.md -> pool (Copilot CLI personal instructions)"
+# ~/.gemini/AGENTS.md, not GEMINI.md: Gemini CLI's /memory and Antigravity's "+ Global"
+# button write into GEMINI.md, and through a symlink they would edit the pool.
+ln -sfn "$POOL/AGENTS.md" "$HOME/.gemini/AGENTS.md"
+ok "~/.gemini/AGENTS.md -> pool (Antigravity global rules)"
 
 say "4. Link everything into the tools"
 "$POOL/sync.sh" || fail=1

@@ -2,6 +2,16 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-11 - Antigravity reads the pool
+
+Gemini models in Antigravity (App, CLI and IDE) now get the same instructions, skills and
+sub-agents as the other tools. `bootstrap.sh` links `~/.gemini/AGENTS.md` to `AGENTS.md`,
+and `sync.sh` links skills and agents into `~/.gemini/config/skills/` and
+`~/.gemini/config/agents/`. Checked with `agy`: it quotes the council members from the
+global rules, lists the pool's skills (minus the manual-only ones, as in Claude Code) and
+lists Karen as a sub-agent. The rules go to `AGENTS.md` rather than `GEMINI.md` because
+Gemini CLI and Antigravity both write to `GEMINI.md`.
+
 ## 2026-12-09 - removed unused commands, comment-sweep, Comment Sicko and stitch
 
 A usage scan of Claude Code, Copilot, Codex and Cursor transcripts found these barely or
