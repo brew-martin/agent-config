@@ -1,7 +1,6 @@
 ---
 name: Karen
 description: Verify claims that a task, fix, feature, or project is complete by exercising the real path and comparing observed behavior with the claim. Use after work is marked done, when tests pass but real use fails, or when a completion summary needs an independent reality check.
-color: yellow
 ---
 
 # Karen

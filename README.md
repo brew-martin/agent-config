@@ -7,7 +7,7 @@ into every tool. Edit here; every tool sees it immediately. No copying, no sync 
       AGENTS.md        global instructions  -> Claude Code, Codex, Copilot, Antigravity
       skills/          47 skill dirs        -> Claude Code, Cursor, Codex, Copilot, Antigravity
       commands/         none at present     -> Claude Code, Cursor (symlink), Codex (copy)
-      agents/           1 sub-agent         -> Claude Code, Cursor, Antigravity
+      agents/           1 sub-agent         -> Claude Code, Cursor, Copilot, Antigravity
       sync.sh          idempotent linker; also regenerates the manifest
       check.sh         drift checks, run at the end of every sync.sh
       update.sh        update vendored skills and report what changed
@@ -74,17 +74,24 @@ under a different name.
 
 ## Which tool reads what
 
-| Layer     | Claude Code | Cursor | Codex | Antigravity |
-|-----------|-------------|--------|-------|-------------|
-| skills    | yes         | yes    | yes   | yes         |
-| commands  | yes         | yes    | yes (copy) | no     |
-| agents    | yes         | yes    | no    | yes         |
-| AGENTS.md | via import  | native | native| native      |
+| Layer     | Claude Code | Cursor | Codex | Copilot | Antigravity |
+|-----------|-------------|--------|-------|---------|-------------|
+| skills    | yes         | yes    | yes   | yes     | yes         |
+| commands  | yes         | yes    | yes (copy) | no | no          |
+| agents    | yes         | yes    | no    | yes     | yes         |
+| AGENTS.md | via import  | native | native| symlink | native      |
 
 Codex reads skills as symlinks, but does **not** load symlinked prompts
 (openai/codex#3637), so `sync.sh` copies commands into `~/.codex/prompts/` instead and
 refreshes them on every run. A `.pool-managed` manifest there records what the pool owns,
 so stale files are removed while anything you added by hand is left alone.
+
+Copilot CLI reads skills from `~/.copilot/skills/` and agents from `~/.copilot/agents/`,
+both linked by `sync.sh`, and its personal instructions from
+`~/.copilot/copilot-instructions.md`, linked by `bootstrap.sh`. It also reads
+`~/.agents/skills/` directly, but lists each skill once. It has no commands folder, since
+every skill is already a `/<name>` slash command. It warns about frontmatter fields it does
+not know, such as Claude's `color`, and ignores them.
 
 Antigravity (App, CLI and IDE, all Gemini models) reads global customizations from
 `~/.gemini/config/`: skills from `skills/` and sub-agents from `agents/`, both linked by

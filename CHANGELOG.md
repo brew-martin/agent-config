@@ -2,6 +2,14 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-11 - Copilot gets the sub-agents
+
+`sync.sh` now links `agents/` into `~/.copilot/agents/`, so Copilot CLI (and T3 threads on
+Copilot) can switch to or hand work to Karen. Copilot already had the skills and the global
+`AGENTS.md`. Checked with `copilot --agent karen`: it ran as Karen and named the council
+from the global rules. Karen's `color` field is gone: Copilot warned about it at the start
+of every session, and it only coloured Karen's label in Claude Code.
+
 ## 2026-12-11 - Railway removed
 
 The `use-railway` skill is gone from the pool and from every tool the Railway CLI copied

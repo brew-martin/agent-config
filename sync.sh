@@ -10,7 +10,7 @@ TOOLS=(
   "$HOME/.claude:skills commands agents"
   "$HOME/.cursor:skills commands agents"
   "$HOME/.codex:skills"          # codex reads skills as symlinks
-  "$HOME/.copilot:skills"        # Copilot CLI (and T3 Code via Copilot) reads personal skills here
+  "$HOME/.copilot:skills agents" # Copilot CLI (and T3 Code via Copilot) reads personal skills and agents here
   "$HOME/.gemini/config:skills agents"  # Antigravity (App, CLI, IDE) global customizations
 )
 # Tools that need COPIES rather than symlinks, as "<dir>:<pool-layer>".
