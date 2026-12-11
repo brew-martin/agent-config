@@ -24,10 +24,8 @@ ALLOW = {
 }
 
 # Skills installed by another tool's own CLI rather than `npx skills`: no lockfile
-# entry and not committed. update.sh and bootstrap.sh keep them current.
-CLI_MANAGED = {
-    "use-railway": "railway skills install / railway setup agent (Railway CLI, self-updating; tracked in ~/.railway/skills.json)",
-}
+# entry and not committed. Map each name to the command that installs it.
+CLI_MANAGED = {}
 
 errors, warnings = [], []
 git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout

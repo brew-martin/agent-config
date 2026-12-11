@@ -5,7 +5,7 @@ into every tool. Edit here; every tool sees it immediately. No copying, no sync 
 
     ~/.agents/
       AGENTS.md        global instructions  -> Claude Code, Codex, Copilot, Antigravity
-      skills/          48 skill dirs        -> Claude Code, Cursor, Codex, Copilot, Antigravity
+      skills/          47 skill dirs        -> Claude Code, Cursor, Codex, Copilot, Antigravity
       commands/         none at present     -> Claude Code, Cursor (symlink), Codex (copy)
       agents/           1 sub-agent         -> Claude Code, Cursor, Antigravity
       sync.sh          idempotent linker; also regenerates the manifest
@@ -90,8 +90,7 @@ Antigravity (App, CLI and IDE, all Gemini models) reads global customizations fr
 `~/.gemini/config/`: skills from `skills/` and sub-agents from `agents/`, both linked by
 `sync.sh`. It has no commands layer, since every skill is already a `/<name>` slash command
 there. It honours `disable-model-invocation`, so manual-only skills stay out of the model's
-list just as in Claude Code. `use-railway` is a real directory there, put in by the Railway
-CLI, so `sync.sh` leaves it alone.
+list just as in Claude Code.
 
 Codex has no agents directory. mattpocock skills ship their own `agents/openai.yaml`
 for Codex instead.

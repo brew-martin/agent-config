@@ -2,6 +2,14 @@
 
 Chronological record of changes to this pool.
 
+## 2026-12-11 - Railway removed
+
+The `use-railway` skill is gone from the pool and from every tool the Railway CLI copied
+it into (`railway skills remove`), and the `railway mcp` server is gone from Claude Code,
+Cursor, Codex, Copilot, OpenCode and Antigravity. `~/.railway/skills.json` no longer lists
+any install targets, so the CLI's skill auto-update has nothing to restore. The Railway CLI
+itself is still installed. Backups are in `~/ai-config-backups/railway-removal-20261211-123736`.
+
 ## 2026-12-11 - Antigravity reads the pool
 
 Gemini models in Antigravity (App, CLI and IDE) now get the same instructions, skills and
